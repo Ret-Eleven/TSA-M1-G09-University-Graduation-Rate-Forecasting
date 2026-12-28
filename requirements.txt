@@ -1,0 +1,6 @@
+# Dependencies used by the project notebooks
+jupyter
+matplotlib
+numpy
+pandas
+seaborn

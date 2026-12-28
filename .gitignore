@@ -1,0 +1,39 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and local environment settings
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+
+# Jupyter/IPython temporary files
+.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# Generated model and forecast outputs
+artifacts/
+outputs/
+models/
+*.joblib
+*.pkl
+*.pickle
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
