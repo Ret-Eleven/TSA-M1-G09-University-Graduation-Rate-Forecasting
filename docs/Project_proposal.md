@@ -5,7 +5,7 @@ Graduation rate is an important indicator of university performance. Understandi
 
 However, estimating future graduation-rate trends can be difficult without analyzing historical data.
 
-This project aims to analyze historical university graduation-rate data from the IPEDS dataset and forecast the annual average graduation rate for the next three years using Time Series Analysis.
+This project aims to analyze historical university graduation-rate data from the IPEDS dataset and forecast the annual average graduation rate for the next five years using Time Series Analysis.
 
 ### 2. Intended Users and Decisions
 **Intended users:**
@@ -23,7 +23,7 @@ The forecasting results may help users understand possible future graduation-rat
 - Time index: Year
 - Frequency: Annual
 - Historical coverage: 2004–2024
-- Forecast horizon: Three years
+- Forecast horizon: Five years (h = 1 to 5)
 
 The annual average graduation rate will be calculated by grouping valid university graduation-rate observations by year and calculating their mean.
 
@@ -77,7 +77,7 @@ Lag plots and autocorrelation analysis may also be used where appropriate.
 **Holt's Exponential Smoothing:** May be considered if the data shows a trend.
 
 ### 8. Model Evaluation
-The models will be evaluated using chronological training and testing data.
+The models will be evaluated using chronological training and testing data. The current 14/3/4-year train/validation/test split was designed for shorter horizons and cannot be used unchanged for h = 5. A five-year evaluation needs forecasts issued ten years before each target; the available 2018-2024 validation/test targets provide only seven such origins, so accuracy estimates will be limited. The final forecast will use all available history.
 Evaluation metrics:
 - MAE
 - MSE
@@ -89,7 +89,7 @@ Evaluation metrics:
 - Historical trend visualization
 - Data quality analysis
 - Forecasting model comparison
-- Three-year graduation-rate forecast
+- five-year graduation-rate forecast
 - Final project report
 
 ### 10. Limitations
@@ -97,6 +97,7 @@ Evaluation metrics:
 - The number of reporting universities may change over time.
 - Annual averages may hide differences between universities.
 - The historical time series is relatively short.
+- A five-year horizon is long relative to the 21 available annual observations, so forecast uncertainty will be substantial.
 - Future graduation-rate trends may differ from historical patterns.
 
 ### 11. Conclusion
