@@ -29,7 +29,7 @@ University Graduation Rate Forecasting Using Time Series Analysis
 |---|---|
 | Data collection and documentation | Pich Chesda |
 | Data cleaning and preprocessing | Keo Sela |
-| Exploratory data analysis | Member 4 |
+| Exploratory data analysis | Keo Sela |
 | Forecasting model development and evaluation | Tang Kechrith, Keo Sela, and Pheng Sopanha |
 | Results interpretation and reporting | All members |
 | GitHub management and final documentation | Kim Soknaret |
