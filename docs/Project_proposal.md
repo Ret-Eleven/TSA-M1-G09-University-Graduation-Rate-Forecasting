@@ -1,105 +1,71 @@
 # Project Proposal
 
-### 1. Problem Statement
-Graduation rate is an important indicator of university performance. Understanding historical graduation-rate trends can help university administrators and educational planners evaluate academic performance and support future planning.
+## 1. Problem statement
 
-However, estimating future graduation-rate trends can be difficult without analyzing historical data.
+Graduation rate is one indicator of university outcomes. This project analyzes historical IPEDS graduation-rate data and forecasts the next ten annual values to support long-range planning.
 
-This project aims to analyze historical university graduation-rate data from the IPEDS dataset and forecast the annual average graduation rate for the next five years using Time Series Analysis.
+## 2. Intended users and decisions
 
-### 2. Intended Users and Decisions
-**Intended users:**
-- University administrators
-- Educational planners
-- Education researchers
+Intended users include university administrators, student-success offices, educational planners, and education researchers. They may use the forecast as one input when setting long-range graduation-rate targets and planning student-support work.
 
-**Intended decisions:**
+## 3. Target and horizon
 
-The forecasting results may help users understand possible future graduation-rate trends and support long-term academic planning.
+- **Target:** annual graduation rate, in percent.
+- **Time index:** cohort year; annual frequency.
+- **History:** 2004–2024 (21 observations).
+- **Forecast horizon:** 10 years, h = 1…10; forecast years 2025–2034 after fitting through 2024.
+- **Forecast targets:** the national aggregate series and individual universities in the eligible balanced panel.
 
-### 3. Target Variable
-- Target: Annual average graduation rate
-- Unit: Percentage (%)
-- Time index: Year
-- Frequency: Annual
-- Historical coverage: 2004–2024
-- Forecast horizon: Five years (h = 1 to 5)
+The university panel contains only institutions with observations for all 21 years and a cohort size of at least 30 in every year. These forecasts describe that stable panel, not all US institutions.
 
-The annual average graduation rate will be calculated by grouping valid university graduation-rate observations by year and calculating their mean.
+## 4. Dataset
 
-### 4. Dataset Description
 | Item | Description |
 |---|---|
-| Dataset name | IPEDS Combined Graduation Rates 2004–2024 |
-| Provider | Integrated Postsecondary Education Data System |
+| Dataset | IPEDS Combined Graduation Rates 2004–2024 |
+| Provider | National Center for Education Statistics (NCES), IPEDS |
 | Country | United States |
 | Format | CSV |
-| Reported rows | 42,074 |
-| Reported columns | 8 |
+| Reported source dimensions | 42,074 rows × 8 columns |
 | Frequency | Annual |
 
-Official provider website: https://nces.ed.gov/ipeds/
+The combined CSV is the project-supplied prepared file. Its original annual-file manifest and download dates were not retained. The official IPEDS Complete Data Files portal and the cohort-definition limitation are documented in [Data/README.md](../Data/README.md).
 
-The original dataset's exact download URL, access date, licence, and column definitions will be verified and documented.
+## 5. Data quality and preparation
 
-### 5. Data Quality and Suitability
-The following checks will be performed:
-- Missing values
-- Duplicate records
-- Duplicate university-year combinations
-- Data types
-- Missing years
-- Chronological ordering
-- Invalid graduation-rate values
-- Unusual observations
+The notebooks check schema, missingness, duplicates, annual coverage, rate validity, and university-year keys. They retain valid observations and do not interpolate missing university records. The national series and eligible university panel are prepared separately. Split labels are based on year, and the forecast-origin table ensures every forecast uses only data available through its origin.
 
-The dataset will be aggregated into one annual average graduation-rate observation per year before time-series forecasting.
+## 6. Exploration and candidate methods
 
-The historical period provides up to 21 annual observations. This is a relatively short series, so model complexity must be limited and forecast uncertainty must be discussed.
+Exploration describes the national trend, university variation, reporting coverage, and unusual values. Candidate methods are Naive, Drift, and Holt's linear trend for both target groups. ARIMA(1,1,0) is compared for the single national series; it is not fitted separately to every university because the earliest 10-year origins have very short histories and repeated panel fits are expensive. Annual data have no within-year seasonal cycle. With only 21 observations and a 10-year horizon, the project favors simple methods and discusses long-range uncertainty.
 
-### 6. Preliminary Exploration
-The project will use Python and Pandas to inspect the dataset and calculate descriptive statistics.
+## 7. Evaluation design
 
-A line chart will show the annual average graduation rate from 2004 to 2024.
+Use chronological partitions fixed by target year:
 
-The analysis will investigate:
-- Increasing or decreasing trends
-- Stable periods
-- Abrupt changes
-- Unusual observations
-Lag plots and autocorrelation analysis may also be used where appropriate.
+| Partition | Years | Use |
+|---|---:|---|
+| Train | 2004–2017 | Initial model history |
+| Validation | 2018–2020 | Compare methods and freeze one selection per target group |
+| Test | 2021–2024 | Evaluate frozen selections after validation |
 
-### 7. Tentative Forecasting Methods
-**Naive Forecasting:** Uses the latest observed value as the forecast.
+For each target year and horizon h = 1…10, issue the forecast from `origin_year = target_year - h`. At h = 10, validation targets 2018–2020 have origins 2008–2010, and test targets 2021–2024 have origins 2011–2014. The national series therefore has only three validation and four test target years per horizon. The panel has many university forecasts but only the same few calendar years, and errors are dependent across institutions.
 
-**Simple Exponential Smoothing:** Uses weighted historical observations, giving more importance to recent values. It is suitable as a candidate if the series does not show a clear trend.
+Report MAE and RMSE by horizon and target year. Do not use test scores to choose the model. The long-horizon test origins can precede the end of validation; therefore, describe this as a retrospective comparison of frozen model methods, not as a simulation that the final selected model was already known at every historical origin.
 
-**Holt's Exponential Smoothing:** May be considered if the data shows a trend.
+## 8. Expected deliverables
 
-### 8. Model Evaluation
-The models will be evaluated using chronological training and testing data. The current 14/3/4-year train/validation/test split was designed for shorter horizons and cannot be used unchanged for h = 5. A five-year evaluation needs forecasts issued ten years before each target; the available 2018-2024 validation/test targets provide only seven such origins, so accuracy estimates will be limited. The final forecast will use all available history.
-Evaluation metrics:
-- MAE
-- MSE
-- RMSE
+- Audited source and prepared annual series.
+- National and eligible-university panel forecasts.
+- Validation model comparison and held-out test metrics for horizons 1–10.
+- Ten-year forecasts for 2025–2034 after fitting selected methods through 2024.
+- Interpretation of model assumptions, data limitations, and forecast uncertainty.
 
-### 9. Expected Results
-- Cleaned dataset
-- Annual average graduation-rate time series
-- Historical trend visualization
-- Data quality analysis
-- Forecasting model comparison
-- five-year graduation-rate forecast
-- Final project report
+## 9. Limitations
 
-### 10. Limitations
-- Missing observations may affect the analysis.
-- The number of reporting universities may change over time.
-- Annual averages may hide differences between universities.
-- The historical time series is relatively short.
-- A five-year horizon is long relative to the 21 available annual observations, so forecast uncertainty will be substantial.
-- Future graduation-rate trends may differ from historical patterns.
-
-### 11. Conclusion
-This project will use historical IPEDS graduation-rate data to analyze annual graduation-rate trends and forecast future values using simple Time Series Forecasting methods.
-The results may support university planning and provide useful information for understanding possible future graduation-rate changes.
+- Twenty-one annual observations are few relative to a ten-year horizon.
+- There are only three validation and four test target years at each horizon.
+- University panel errors share common calendar effects and are not independent.
+- Annual averages can hide differences among institutions, while the balanced panel excludes institutions with incomplete histories or small cohorts.
+- Changes in reporting coverage and future conditions may not follow historical patterns.
+- Forecasts are planning estimates, not guaranteed outcomes.

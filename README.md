@@ -2,86 +2,49 @@
 
 DSE Year 3 — M1 | Group G09
 
-Project Scaffold v9 — assessed project work.
+## Project scope
 
-## Project overview
+This project uses IPEDS graduation-rate data from 2004–2024 to forecast the next ten annual values, 2025–2034. It studies two targets: the national aggregate series and a balanced panel of universities. University-level forecasts apply only to the 1,327 institutions meeting the project's full-history and cohort-size criteria; they should not be interpreted as a forecast for every US institution.
 
-This project analyzes historical graduation rates for United States universities to support university administrators, student-success offices and educational planners with long-range academic planning. The objective is to examine annual graduation-rate patterns and forecast the annual average graduation rate for ten years beyond the available data.
+The target is `graduation_rate`, expressed as a percentage. Forecasts support long-range planning and are estimates, not guarantees. Ten years is a long horizon relative to the 21 annual observations available, so uncertainty and the limits of the backtest must be discussed.
 
-## Team
+## Data
 
-| Name | GitHub username | Primary responsibility |
-|---|---|---|
-| Tang Kechrith | Not listed | Coordinate the project; define the forecasting problem and proposal |
-| Pich Chesda | Not listed | Find and document the IPEDS dataset |
-| Keo Sela | Not listed | Clean and prepare data |
-| Pheng Sopanha | Not listed | Exploratory analysis and visualizations |
-| Kim Soknaret | Not listed | Repository management and documentation |
+The source CSV is `Data/IPEDS_combined_graduation_rates_2004_2024.csv`. See [Data/README.md](Data/README.md) for the data description, expected location, source portal, and documented limits of the preserved source trail.
 
-GitHub usernames are not recorded in the project documentation; add them when confirmed.
+## Workflow
 
-## Data and forecasting task
+Run the notebooks in order:
 
-- **Source:** Integrated Postsecondary Education Data System (IPEDS), [official website](https://nces.ed.gov/ipeds/). The exact download URL, licence and access date have not yet been verified; document them before final submission.
-- **Time index, units and frequency:** Cohort year; graduation rate in percent; annual.
-- **Target variable:** `graduate_rate` / annual average graduation rate.
-- **Forecast horizon:** 10 years (h = 1 to 10); with data through 2024, the intended forecast period is 2025–2034.
-- **Expected use:** Inform long-range academic planning and help users consider future graduation-rate trends. Forecasts are not guarantees.
-- **Data quality and limitations:** The supplied CSV covers 2004–2024 and contains national and university series. Reporting coverage varies; annual averages may hide institutional differences. Only 21 annual observations are available, making ten-year forecasts highly uncertain.
+1. `01_data_exploration.ipynb` audits the series and fixes the forecasting problem and date split.
+2. `02_data_preparetion.ipynb` prepares the national series, balanced university panel, split config, and rolling forecast origins.
+3. `03_baseline_forecasting.ipynb` evaluates naive and drift baselines on validation targets.
+4. `04_model_implementation.ipynb` compares Naive, Drift, and Holt for both target groups, and ARIMA(1,1,0) for the national series; it freezes selections using validation only.
+5. `05_model_evaluation.ipynb` evaluates the frozen selections on test targets.
+6. `06_final_forecasting.ipynb` refits the selected methods through 2024 and forecasts 2025–2034.
 
-## Methodology
+The split is train 2004–2017, validation 2018–2020, and test 2021–2024. Every horizon from 1 to 10 is scored where a target and its earlier origin are available. At horizon 10 there are three validation target years and four test target years. The university panel supplies many rows, but errors share universities and calendar years, so they are not independent observations. Report accuracy by horizon and target year, and interpret the small number of calendar years carefully.
 
-The project workflow is data inspection and quality checks, preparation, exploratory analysis, baseline forecasting, candidate model implementation, chronological evaluation and final forecasting. Candidate methods include naive forecasting, drift, simple exponential smoothing and Holt's exponential smoothing.
+Run notebooks 02-06 in order after changing the scope, split, or candidate-model list so prepared origins, validation comparisons, selections, test scores, and final forecasts stay consistent. The checked-in result CSVs were regenerated from the current notebook workflow: Drift is selected for the national series and Naive for the eligible university panel.
 
-The exploration notebook reserves 2004–2017 for training, 2018–2020 for validation and 2021–2024 for testing. These ranges were designed for shorter-horizon diagnostics, not a full ten-year holdout. Evaluation at h = 10 has few usable forecast origins, so report its limitations clearly. Keep test targets out of model selection and compare methods using the same forecast timestamps, horizon and information available at each forecast origin.
+## Setup
 
-## Results
+From the repository root:
 
-| Model | Validation MAE | Validation RMSE | Test MAE | Test RMSE |
-|---|---:|---:|---:|---:|
-| Naive baseline | Not run | Not run | Not run | Not run |
-| Selected model | Not run | Not run | Not run | Not run |
+```bash
+python -m pip install -r requirements.txt
+jupyter notebook
+```
 
-Forecasting and evaluation have not yet been implemented in the project notebooks, so no performance results are reported.
+Open notebooks under `Notebook/project/` and run them in order. Keep the source CSV at the path shown above.
 
-## Final forecast and decision support
+## Team and references
 
-The intended forecast covers 2025–2034, in annual graduation-rate percentages. A final forecast has not yet been generated. When available, interpret it as a long-range planning estimate, explain model assumptions and uncertainty, and do not treat it as a guaranteed outcome. The 21-year history is short relative to the ten-year horizon.
+See [team contributions](docs/team_contricutions.md) and the [project proposal](docs/Project_proposal.md).
 
-## Repository setup and reproduction
+- National Center for Education Statistics, [IPEDS](https://nces.ed.gov/ipeds/).
+- Hyndman, R. J., & Athanasopoulos, G., [Forecasting: Principles and Practice](https://otexts.com/fpp3/), 3rd ed.
 
-1. Clone or download this repository and open a terminal at its root.
-2. Install dependencies with `python -m pip install -r requirements.txt`.
-3. Start Jupyter with `jupyter notebook`.
-4. Open and complete the notebooks in `Notebook/project/` in order. The exploration notebook is `01_data_exploration.ipynb`; the remaining project notebooks are currently empty scaffolds.
-5. Keep the dataset at `Data/IPEDS_combined_graduation_rates_2004_2024.csv`. Record exact Python/package versions, verified data retrieval details and any additional reproduction steps with the completed analysis.
+## AI use
 
-Do not add restricted data or personal information to the repository. Run the final workflow from a fresh copy before submission.
-
-## Contributions
-
-See [team contributions](docs/team_contricutions.md).
-
-## References
-
-- National Center for Education Statistics. [Integrated Postsecondary Education Data System (IPEDS)](https://nces.ed.gov/ipeds/).
-- Hyndman, R. J., & Athanasopoulos, G. [Forecasting: Principles and Practice](https://otexts.com/fpp3/), 3rd ed.
-
-## AI use statement
-
-We used GitHub Copilot, an AI assistant, to help with parts of the project. The table describes its contribution and work attributed to the team in the project documentation.
-
-| Part of the project | Who did it |
-|---|---|
-| Choosing the project topic, dataset and intended forecasting decision | Our team |
-| Project plan and team responsibilities | Our team |
-| Collecting and preparing the IPEDS dataset and performing the analysis | Our team, as documented |
-| Updating the README structure to follow the provided project scaffold | AI (GitHub Copilot), based on our project information |
-| Updating the written 10-year horizon and its limitations in the README, proposal and exploration notebook | AI (GitHub Copilot), based on our requested change |
-| Implementing forecasting models, running the notebooks and producing evaluation results or final forecasts | Not done by AI; these steps are not yet completed in the project notebooks |
-
-The team should review and verify AI-assisted documentation before submission. No model results or forecasts in this repository were generated by AI.
-
-## Topic registration
-
-Registration status is not recorded in this repository. Update it to Pending, Approved or Revise after checking the class registration list.
+The team should document AI assistance accurately and review all generated analysis and documentation before submission. AI assistance helped revise the project documentation and notebook workflow. Verify the data provenance and all model results by running the notebooks; do not report notebook results that have not been regenerated and reviewed by the team.

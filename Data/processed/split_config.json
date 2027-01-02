@@ -11,7 +11,7 @@
     2021,
     2024
   ],
-  "horizon_years": 5,
+  "horizon_years": 10,
   "min_cohort": 30,
   "n_eligible_universities": 1327,
   "source_file": "IPEDS_combined_graduation_rates_2004_2024.csv"
