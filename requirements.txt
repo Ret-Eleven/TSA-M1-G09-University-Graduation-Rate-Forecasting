@@ -1,7 +1,9 @@
 # Dependencies used by the project notebooks
+altair
 jupyter
 matplotlib
 numpy
 pandas
 seaborn
 statsmodels
+streamlit
