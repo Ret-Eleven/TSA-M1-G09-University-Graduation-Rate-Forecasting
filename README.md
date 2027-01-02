@@ -38,6 +38,18 @@ jupyter notebook
 
 Open notebooks under `Notebook/project/` and run them in order. Keep the source CSV at the path shown above.
 
+## Streamlit web app
+
+A lightweight interactive viewer (`app.py`) reads the precomputed outputs in `Data/processed/` and `results/tables/` so reviewers can explore the national forecast, search individual universities (with latest 2024 IPEDS names), inspect validation/test metrics, and download filtered forecast CSVs.
+
+Run locally from the repository root:
+
+```bash
+streamlit run app.py
+```
+
+Live app link (Streamlit Community Cloud): _Add deployed URL after pushing and deploying `app.py` on [share.streamlit.io](https://share.streamlit.io)._
+
 ## Team and references
 
 See [team contributions](docs/team_contricutions.md) and the [project proposal](docs/Project_proposal.md).
